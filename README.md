@@ -53,11 +53,11 @@ So:
 ### Q: How do I document my endpoints?
 A: Okapi automatically uses the [Rust Doc Comments](https://doc.rust-lang.org/rustdoc/how-to-write-documentation.html)
 from most places, this includes:
-    - Endpoint functions.
-    - Endpoint function arguments, using [Schemars][Schemars]. Adding documentation for `String`
+  - Endpoint functions.
+  - Endpoint function arguments, using [Schemars][Schemars]. Adding documentation for `String`
     and other default types is not possible unless used in an other `struct`. See
     [this issue for more info](https://github.com/GREsau/okapi/issues/102#issuecomment-1152918141).
-    - Endpoint function return type, using [Schemars][Schemars]. Same rules apply as arguments.
+  - Endpoint function return type, using [Schemars][Schemars]. Same rules apply as arguments.
     In case of `Result<T, E>`, the error codes can be documented,
     [see this example](https://github.com/GREsau/okapi/blob/master/examples/custom_schema/src/error.rs).
 
