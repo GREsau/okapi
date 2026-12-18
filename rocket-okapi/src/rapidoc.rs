@@ -119,7 +119,7 @@ pub struct GeneralConfig {
     ///
     /// This field _must_ be manually filled with at least one element.
     /// More then one element is currently not supported yet, but can be used with custom HTML.
-    // This is different as the default spec on https://rapidocweb.com/api.html
+    // This is different as the default spec on https://rapidocui.com/docs/rapidoc/reference/
     // That is by design. This does not have to be changed.
     pub spec_urls: Vec<UrlObject>,
     /// Setting true will update the url on browser's location whenever a new section
@@ -237,16 +237,16 @@ pub struct NavConfig {
     /// shows API Method names in the navigation bar
     /// (if you customized nav-background make sure there is a proper contrast).
     ///
-    /// Example: <https://rapidocweb.com/examples/nav-item-with-method.html>
+    /// Example: <https://rapidocui.com/docs/rapidoc/reference/#show-method-in-nav-bar>
     pub show_method_in_nav_bar: ShowMethodInNavBar,
     /// Set true to show API paths in the navigation bar instead of summary/description.
     ///
     /// The default is `false`.
-    /// Example: <https://rapidocweb.com/examples/nav-item-as-path.html>
+    /// Example: <https://rapidocui.com/docs/rapidoc/reference/#use-path-in-nav-bar>
     pub use_path_in_nav_bar: bool,
     /// Navigation bar's background color.
     ///
-    /// Example: <https://rapidocweb.com/examples/nav-bg-color.html>
+    /// Example: <https://rapidocui.com/docs/rapidoc/migration/removed-attributes/>
     pub nav_bg_color: String,
     /// Navigation bar's Text color.
     pub nav_text_color: String,
@@ -265,7 +265,7 @@ pub struct NavConfig {
     /// Controls navigation item spacing.
     ///
     /// The default is [`NavItemSpacing::Default`].
-    /// Example: <https://rapidocweb.com/examples/navbar-spacing.html>
+    /// Example: <https://rapidocui.com/docs/rapidoc/migration/removed-attributes/>
     pub nav_item_spacing: NavItemSpacing,
     /// Applies only to focused render-style. It determines the behavior of clicking on a
     /// Tag in navigation bar. It can either expand-collapse the tag or take you to the tag's
@@ -391,19 +391,19 @@ pub struct HideShowConfig {
     /// Provides advanced search functionality, to search through API-paths, API-description,
     /// API-parameters and API-Responses.
     ///
-    /// Example: <https://rapidocweb.com/examples/search-by-params.html>
+    /// Example: <https://rapidocui.com/docs/rapidoc/reference/#allow-advanced-search>
     pub allow_advanced_search: bool,
     /// 'TRY' feature allows you to make REST calls to the API server. To disable this feature set
     /// it to false
     /// Setting it to false will also hide API-Servers if specified in the spec.
     ///
     /// The default is `true`.
-    /// Example: <https://rapidocweb.com/examples/try.html>
+    /// Example: <https://rapidocui.com/examples/try/>
     pub allow_try: bool,
     /// If set to 'true', the cURL snippet is displayed between the request and the response
     /// without clicking on TRY.
     ///
-    /// Example: <https://rapidocweb.com/examples/show-curl-before-try.html>
+    /// Example: <https://rapidocui.com/examples/show-curl-before-try/>
     pub show_curl_before_try: bool,
     /// If set to 'false', user will not be able to see or select API server (Server List will be
     /// hidden, however users will be able to see the server url near the 'TRY' button, to know in
