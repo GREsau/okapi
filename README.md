@@ -196,5 +196,5 @@ All contributions to this project will be similarly licensed.
 
 [Schemars]: https://github.com/GREsau/schemars
 [OpenAPI_3.0.0]: https://spec.openapis.org/oas/v3.0.0
-[RapiDoc]: https://mrin9.github.io/RapiDoc/
+[RapiDoc]: https://rapidocui.com/
 [Swagger_UI]: https://swagger.io/tools/swagger-ui/

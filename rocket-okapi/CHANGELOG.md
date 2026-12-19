@@ -7,6 +7,8 @@ This project follows the [Semantic Versioning standard](https://semver.org/).
 ### Added
 
 ### Changed
+- Documentation links to RapiDoc now point to its current site, https://rapidocui.com
+  (the old rapidocweb.com domain no longer belongs to RapiDoc).
 
 ### Deprecated
 
