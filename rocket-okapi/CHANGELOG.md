@@ -7,12 +7,31 @@ This project follows the [Semantic Versioning standard](https://semver.org/).
 ### Added
 
 ### Changed
+- Updated the bundled RapiDoc from 9.3.4 to 15.1.0 (and its `oauth-receiver.html`), and serve its
+  license file `rapidoc-min.js.LICENSE.txt` next to it.
+- `UiConfig::theme` sets RapiDoc's `color-scheme`, and `UiConfig::font_size` its `scale`.
+- The color and font settings of `UiConfig` and `NavConfig` (`bg_color`, `text_color`,
+  `header_color`, `regular_font`, `mono_font`, `nav_bg_color`, `nav_text_color`,
+  `nav_hover_bg_color`, `nav_hover_text_color`, `nav_accent_color`, `nav_accent_text_color`) are
+  passed as RapiDoc's CSS variables (and the `section-header` CSS part), which replaced those
+  attributes, so they keep working.
+- `SchemaHideReadOnly`: RapiDoc no longer chooses per method, so every variant except `Never`
+  hides read-only fields in all request bodies.
+- New template tags for custom HTML files: `{{SCALE}}`, `{{STYLE}}` and `{{CUSTOM_CSS}}`.
+- Documentation links to RapiDoc now point to its current site, https://rapidocui.com
+  (the old rapidocweb.com domain no longer belongs to RapiDoc).
 
 ### Deprecated
+- `GeneralConfig::route_prefix`, `UiConfig::load_fonts`, `NavConfig::nav_active_item_marker`,
+  `NavConfig::nav_item_spacing` and `NavConfig::on_nav_tag_click`: RapiDoc no longer has these
+  options, so they have no effect.
 
 ### Removed
 
 ### Fixed
+- `NavConfig::show_method_in_nav_bar` now sends the values RapiDoc expects (`false`,
+  `as-plain-text`, ...), so the setting takes effect.
+- `HideShowConfig::allow_advanced_search` is now passed to RapiDoc.
 
 ### Security
 

@@ -7,14 +7,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script type="module" src="rapidoc-min.js"></script>
     <title>{{TITLE}}</title>
+    <style>{{CUSTOM_CSS}}</style>
 </head>
 <body>
     <rapi-doc 
       id="rapidoc"
-      
+      style="{{STYLE}}"
+
       spec-url="{{SPEC_URL}}"
       update-route="{{UPDATE_ROUTE}}"
-      route-prefix="{{ROUTE_PREFIX}}"
       sort-tags="{{SORT_TAGS}}"
       sort-endpoints-by="{{SORT_ENDPOINTS_BY}}"
       heading-text="{{HEADING_TEXT}}"
@@ -22,29 +23,14 @@
       fill-request-fields-with-example="{{REQUEST_EXAMPLE_FIELDS}}"
       persist-auth="{{PERSIST_AUTH}}"
 
-      theme="{{THEME}}"
-      bg-color="{{BG_COLOR}}"
-      text-color="{{TEXT_COLOR}}"
-      header-color="{{HEADER_COLOR}}"
+      color-scheme="{{THEME}}"
       primary-color="{{PRIMARY_COLOR}}"
-      load-fonts="{{LOAD_FONTS}}"
-      regular-font="{{REGULAR_FONT}}"
-      mono-font="{{MONO_FONT}}"
-      font-size="{{FONT_SIZE}}"
+      scale="{{SCALE}}"
       css-file="{{CSS_FILE}}"
       css-classes="{{CSS_CLASSES}}"
 
       show-method-in-nav-bar="{{SHOW_METHOD_IN_NAV_BAR}}"
       use-path-in-nav-bar="{{USE_PATH_IN_NAV_BAR}}"
-      nav-bg-color="{{NAV_BG_COLOR}}"
-      nav-text-color="{{NAV_TEXT_COLOR}}"
-      nav-hover-bg-color="{{NAV_HOVER_BG_COLOR}}"
-      nav-hover-text-color="{{NAV_HOVER_TEXT_COLOR}}"
-      nav-accent-color="{{NAV_ACCENT_COLOR}}"
-      nav-accent-text-color="{{NAV_ACCENT_TEXT_COLOR}}"
-      nav-active-item-marker="{{NAV_ACCENT_ITEM_MARKER}}"
-      nav-item-spacing="{{NAV_ITEM_SPACING}}"
-      on-nav-tag-click="{{ON_NAV_TAG_CLICK}}"
 
       layout="{{LAYOUT}}"
       render-style="{{RENDER_STYLE}}"
@@ -59,6 +45,7 @@
       allow-spec-file-load="{{ALLOW_SPEC_FILE_LOAD}}"
       allow-spec-file-download="{{ALLOW_SPEC_FILE_DOWNLOAD}}"
       allow-search="{{ALLOW_SEARCH}}"
+      allow-advanced-search="{{ALLOW_ADVANCED_SEARCH}}"
       allow-try="{{ALLOW_TRY}}"
       show-curl-before-try="{{SHOW_CURL_BEFORE_TRY}}"
       allow-server-selection="{{ALLOW_SERVER_SELECTION}}"

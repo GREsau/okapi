@@ -119,7 +119,8 @@ pub struct GeneralConfig {
     ///
     /// This field _must_ be manually filled with at least one element.
     /// More then one element is currently not supported yet, but can be used with custom HTML.
-    // This is different as the default spec on https://rapidocweb.com/api.html
+    // This is different as RapiDoc's default `spec-url`, see
+    // https://rapidocui.com/docs/rapidoc/reference/#spec-url
     // That is by design. This does not have to be changed.
     pub spec_urls: Vec<UrlObject>,
     /// Setting true will update the url on browser's location whenever a new section
@@ -129,6 +130,7 @@ pub struct GeneralConfig {
     /// however you may add a custom prefix to these routes to support third party routing needs.
     ///
     /// The default is "#".
+    #[deprecated(note = "RapiDoc no longer has `route-prefix`: this field has no effect")]
     pub route_prefix: String,
     /// To list tags in alphabetic order, otherwise tags will be ordered based on how it is
     /// specified under the tags section in the spec.
@@ -155,6 +157,7 @@ pub struct GeneralConfig {
     pub persist_auth: bool,
 }
 
+#[allow(deprecated)]
 impl Default for GeneralConfig {
     fn default() -> Self {
         Self {
@@ -174,28 +177,29 @@ impl Default for GeneralConfig {
 /// A struct containing information about where and how the `openapi.json` files are served.
 #[derive(Debug, Clone)]
 pub struct UiConfig {
-    /// Is the base theme, which is used for calculating colors for various UI components. 'theme',
-    /// 'bg-color' and 'text-color' are the base attributes for generating a custom theme.
+    /// Light or dark color scheme (RapiDoc's `color-scheme` attribute).
     ///
     /// The default is [`Theme::Light`].
     pub theme: Theme,
-    /// Hex color code for main background.
+    /// Color for the main background (sets the CSS variable `--background`).
     pub bg_color: String,
-    /// Hex color code for text.
+    /// Color for text (sets the CSS variable `--foreground`).
     pub text_color: String,
-    /// Hex color code for the header's background.
+    /// Color for the header's background (styles `rapi-doc::part(section-header)`).
     pub header_color: String,
     /// Hex color code on various controls such as buttons, tabs.
     pub primary_color: String,
-    /// RapiDoc will attempt to load fonts from CDN, if this is not intended, then set this to false.
+    /// RapiDoc used to load fonts from a CDN; it now loads no web fonts.
     ///
     /// The default is `true`.
+    #[deprecated(note = "RapiDoc loads no web fonts: this field has no effect")]
     pub load_fonts: bool,
-    /// Font Name(s) to be used for regular text.
+    /// Font name(s) to be used for regular text (sets the CSS variable `--font-sans`).
     pub regular_font: String,
-    /// Font Name(s) to be used for mono-spaced text.
+    /// Font name(s) to be used for mono-spaced text (sets the CSS variable `--font-mono`).
     pub mono_font: String,
-    /// Sets the relative font sizes for the entire document.
+    /// Sets the relative size of text and UI for the entire document (RapiDoc's `scale`
+    /// attribute). [`FontSize::Large`] and [`FontSize::Largest`] both use the large scale.
     ///
     /// The default is [`FontSize::Default`].
     pub font_size: FontSize,
@@ -210,6 +214,7 @@ pub struct UiConfig {
     pub css_classes: Vec<String>,
 }
 
+#[allow(deprecated)]
 impl Default for UiConfig {
     fn default() -> Self {
         Self {
@@ -237,44 +242,58 @@ pub struct NavConfig {
     /// shows API Method names in the navigation bar
     /// (if you customized nav-background make sure there is a proper contrast).
     ///
-    /// Example: <https://rapidocweb.com/examples/nav-item-with-method.html>
+    /// Example: <https://rapidocui.com/examples/nav-styles/>
     pub show_method_in_nav_bar: ShowMethodInNavBar,
     /// Set true to show API paths in the navigation bar instead of summary/description.
     ///
     /// The default is `false`.
-    /// Example: <https://rapidocweb.com/examples/nav-item-as-path.html>
+    /// Example: <https://rapidocui.com/examples/nav-styles/>
     pub use_path_in_nav_bar: bool,
-    /// Navigation bar's background color.
-    ///
-    /// Example: <https://rapidocweb.com/examples/nav-bg-color.html>
+    /// Navigation bar's background color (sets the CSS variable `--sidebar`).
     pub nav_bg_color: String,
-    /// Navigation bar's Text color.
+    /// Navigation bar's text color (sets the CSS variable `--sidebar-foreground`).
     pub nav_text_color: String,
-    /// Background color of the navigation item on mouse-over.
+    /// Background color of the navigation item on mouse-over (sets the CSS variable
+    /// `--sidebar-accent`).
     pub nav_hover_bg_color: String,
-    /// Text color of the navigation item on mouse-over.
+    /// Text color of the navigation item on mouse-over (sets the CSS variable
+    /// `--sidebar-accent-foreground`).
     pub nav_hover_text_color: String,
-    /// Accent color used in navigation Bar (such as background of active navigation item).
+    /// Accent color, such as the background of the active navigation item (sets the CSS variable
+    /// `--primary`).
     pub nav_accent_color: String,
-    /// Text color used in navigation bar selected items.
+    /// Text color used in navigation bar selected items (sets the CSS variable
+    /// `--sidebar-primary`).
     pub nav_accent_text_color: String,
     /// Navigation active item indicator styles.
     ///
     /// The default is [`NavActiveItemMarker::LeftBar`].
+    #[deprecated(
+        note = "RapiDoc shows the active item as a filled block; style it with \
+                `rapi-doc::part(section-navbar-active-item)`. This field has no effect"
+    )]
     pub nav_active_item_marker: NavActiveItemMarker,
     /// Controls navigation item spacing.
     ///
     /// The default is [`NavItemSpacing::Default`].
-    /// Example: <https://rapidocweb.com/examples/navbar-spacing.html>
+    #[deprecated(
+        note = "RapiDoc spaces each sidebar level itself; use the CSS variable \
+                `--sidebar-item-padding` for operation rows. This field has no effect"
+    )]
     pub nav_item_spacing: NavItemSpacing,
     /// Applies only to focused render-style. It determines the behavior of clicking on a
     /// Tag in navigation bar. It can either expand-collapse the tag or take you to the tag's
     /// description page.
     ///
     /// The default is [`NavTagClick::ExpandCollapse`].
+    #[deprecated(
+        note = "In RapiDoc a tag's name goes to its section and its arrow expands or collapses \
+                it. This field has no effect"
+    )]
     pub on_nav_tag_click: NavTagClick,
 }
 
+#[allow(deprecated)]
 impl Default for NavConfig {
     fn default() -> Self {
         Self {
@@ -391,19 +410,19 @@ pub struct HideShowConfig {
     /// Provides advanced search functionality, to search through API-paths, API-description,
     /// API-parameters and API-Responses.
     ///
-    /// Example: <https://rapidocweb.com/examples/search-by-params.html>
+    /// Example: <https://rapidocui.com/docs/rapidoc/reference/#allow-advanced-search>
     pub allow_advanced_search: bool,
     /// 'TRY' feature allows you to make REST calls to the API server. To disable this feature set
     /// it to false
     /// Setting it to false will also hide API-Servers if specified in the spec.
     ///
     /// The default is `true`.
-    /// Example: <https://rapidocweb.com/examples/try.html>
+    /// Example: <https://rapidocui.com/examples/try/>
     pub allow_try: bool,
     /// If set to 'true', the cURL snippet is displayed between the request and the response
     /// without clicking on TRY.
     ///
-    /// Example: <https://rapidocweb.com/examples/show-curl-before-try.html>
+    /// Example: <https://rapidocui.com/examples/show-curl-before-try/>
     pub show_curl_before_try: bool,
     /// If set to 'false', user will not be able to see or select API server (Server List will be
     /// hidden, however users will be able to see the server url near the 'TRY' button, to know in
@@ -539,7 +558,7 @@ impl Default for ApiConfig {
 /// Each slot usually corresponds with one section.
 /// Each field can include any HTML tags.
 ///
-/// For an example of all the slots locations see: <https://mrin9.github.io/RapiDoc/examples/slots.html>
+/// For an example of all the slots locations see: <https://rapidocui.com/examples/slots/>
 #[derive(Debug, Clone, Default)]
 pub struct SlotsConfig {
     /// Any content here will be shown immediately under the header and above the info section.
@@ -713,6 +732,9 @@ pub enum SchemaStyle {
 }
 
 /// Read-only fields in request schemas is always hidden but are shown in response.
+///
+/// RapiDoc no longer chooses per method: every variant except [`SchemaHideReadOnly::Never`]
+/// hides read-only fields in all request bodies.
 #[derive(Debug, Clone)]
 #[non_exhaustive]
 pub enum SchemaHideReadOnly {
@@ -743,15 +765,10 @@ impl std::fmt::Display for SchemaHideReadOnly {
             fmt,
             "{}",
             match self {
-                Always => "always",
                 Never => "never",
-                Post => "post",
-                Put => "put",
-                Patch => "patch",
-                PostPut => "post put",
-                PostPatch => "post patch",
-                PutPatch => "put patch",
-                PostPutPatch => "post put patch",
+                Always | Post | Put | Patch | PostPut | PostPatch | PutPatch | PostPutPatch => {
+                    "default"
+                }
             }
         )
     }
@@ -831,15 +848,103 @@ macro_rules! impl_display {
 impl_display!(SortEndpointsBy);
 impl_display!(Theme);
 impl_display!(FontSize);
-impl_display!(ShowMethodInNavBar);
 impl_display!(NavActiveItemMarker);
 impl_display!(NavItemSpacing);
 impl_display!(Layout);
 impl_display!(RenderStyle);
 impl_display!(SchemaStyle);
-impl_display!(SchemaHideWriteOnly);
-impl_display!(DefaultSchemaTab);
 impl_display!(ApiKeyLocation);
+
+impl std::fmt::Display for ShowMethodInNavBar {
+    fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
+        use ShowMethodInNavBar::*;
+        write!(
+            fmt,
+            "{}",
+            match self {
+                None => "false",
+                AsPlainText => "as-plain-text",
+                AsColoredText => "as-colored-text",
+                AsColoredBlock => "as-colored-block",
+            }
+        )
+    }
+}
+
+impl std::fmt::Display for SchemaHideWriteOnly {
+    fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
+        use SchemaHideWriteOnly::*;
+        write!(
+            fmt,
+            "{}",
+            match self {
+                Always => "default",
+                Never => "never",
+            }
+        )
+    }
+}
+
+impl std::fmt::Display for DefaultSchemaTab {
+    fn fmt(&self, fmt: &mut std::fmt::Formatter) -> std::fmt::Result {
+        use DefaultSchemaTab::*;
+        write!(
+            fmt,
+            "{}",
+            match self {
+                Model => "schema",
+                Example => "example",
+            }
+        )
+    }
+}
+
+impl FontSize {
+    /// The value of RapiDoc's `scale` attribute.
+    fn scale(&self) -> &'static str {
+        match self {
+            FontSize::Default => "default",
+            FontSize::Large | FontSize::Largest => "lg",
+        }
+    }
+}
+
+/// The CSS variables that take the place of RapiDoc's former color and font attributes, as the
+/// value of the element's `style` attribute. Empty values are left out.
+fn style_variables(config: &RapiDocConfig) -> String {
+    [
+        ("--background", &config.ui.bg_color),
+        ("--foreground", &config.ui.text_color),
+        ("--font-sans", &config.ui.regular_font),
+        ("--font-mono", &config.ui.mono_font),
+        ("--sidebar", &config.nav.nav_bg_color),
+        ("--sidebar-foreground", &config.nav.nav_text_color),
+        ("--sidebar-accent", &config.nav.nav_hover_bg_color),
+        (
+            "--sidebar-accent-foreground",
+            &config.nav.nav_hover_text_color,
+        ),
+        ("--primary", &config.nav.nav_accent_color),
+        ("--sidebar-primary", &config.nav.nav_accent_text_color),
+    ]
+    .iter()
+    .filter(|(_, value)| !value.is_empty())
+    .map(|(name, value)| format!("{}: {};", name, value))
+    .collect::<Vec<_>>()
+    .join(" ")
+}
+
+/// CSS for the page's `<style>` element: the header color, which RapiDoc styles with a CSS part.
+fn custom_css(config: &RapiDocConfig) -> String {
+    if config.ui.header_color.is_empty() {
+        "".to_owned()
+    } else {
+        format!(
+            "rapi-doc::part(section-header) {{ background-color: {}; }}",
+            config.ui.header_color
+        )
+    }
+}
 
 fn slot_list(slots: &[String]) -> String {
     let mut result = "".to_owned();
@@ -899,6 +1004,7 @@ fn slot_endpoints(slots: &HashMap<String, String>) -> String {
 }
 
 /// Transform the provided `RapiDocConfig` into a list of `Route`s that serve the RapiDoc ui.
+#[allow(deprecated)] // The template tags of deprecated fields stay, for custom HTML files.
 pub fn make_rapidoc(config: &RapiDocConfig) -> impl Into<Vec<Route>> {
     let title = match &config.title {
         Some(title) => title.clone(),
@@ -928,6 +1034,10 @@ pub fn make_rapidoc(config: &RapiDocConfig) -> impl Into<Vec<Route>> {
         "REGULAR_FONT" => config.ui.regular_font.clone(),
         "MONO_FONT" => config.ui.mono_font.clone(),
         "FONT_SIZE" => config.ui.font_size.to_string(),
+        "SCALE" => config.ui.font_size.scale().to_owned(),
+        // The color and font settings, as RapiDoc's CSS variables and CSS parts
+        "STYLE" => style_variables(config),
+        "CUSTOM_CSS" => custom_css(config),
         "CSS_FILE" => config.ui.css_file.clone().unwrap_or_default(),
         "CSS_CLASSES" => config.ui.css_classes.join(" ").to_string(),
         // Navigation bar settings
@@ -1010,6 +1120,7 @@ pub fn make_rapidoc(config: &RapiDocConfig) -> impl Into<Vec<Route>> {
             .into_route("/index.html"),
         // Add other static files
         static_file!("rapidoc-min.js", JavaScript),
+        static_file!("rapidoc-min.js.LICENSE.txt", Plain),
         static_file!("oauth-receiver.html", HTML),
     ]
 }
